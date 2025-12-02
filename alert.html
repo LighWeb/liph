@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiPH | Protocols</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-blue: #0f204b;
+            --accent-teal: #2abfba;
+            --header-height: 70px; /* تقليل ارتفاع الهيدر قليلاً */
+            --text-grey: #666;
+            --primary-color: #1e293b;
+            --secondary-color: #0ea5e9;
+            --background-color: #f8fafc;
+            --surface-color: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            
+            --danger-high-bg: #fee2e2;
+            --danger-high-text: #991b1b;
+            --danger-medium-bg: #fef3c7;
+            --danger-medium-text: #92400e;
+            --danger-low-bg: #dcfce7;
+            --danger-low-text: #166534;
+            
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: 'Poppins', 'Cairo', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden; /* منع التمرير الأفقي */
+        }
+
+        /* --- 1. IMPROVED HEADER --- */
+        header {
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            padding: 0 20px; 
+            height: var(--header-height); 
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky; 
+            top: 0; 
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .header-right { display: flex; align-items: center; gap: 15px; }
+
+        .header-logo { height: 40px; width: auto; object-fit: contain; }
+        .logo-link { text-decoration: none; display: flex; align-items: center; }
+
+        /* Desktop Nav */
+        .nav-links { 
+            display: flex; 
+            gap: 25px; 
+            font-size: 0.95rem; 
+            font-weight: 600; 
+            color: var(--text-grey); 
+        }
+        .nav-links a { 
+            text-decoration: none; 
+            color: inherit; 
+            transition: color 0.3s; 
+            position: relative; 
+            padding: 5px 0;
+        }
+        .nav-links a:hover, .nav-links a.active-link { color: var(--accent-teal); }
+        .nav-links a.active-link::after {
+            content: ''; position: absolute; bottom: 0; right: 0; width: 100%; height: 2px; background: var(--accent-teal);
+        }
+
+        /* Language Button */
+        .lang-btn {
+            background: #f1f5f9; 
+            border: 1px solid var(--border-color);
+            padding: 6px 14px; 
+            border-radius: 20px; 
+            cursor: pointer;
+            font-family: inherit; 
+            font-weight: 600; 
+            font-size: 0.85rem;
+            display: flex; 
+            align-items: center; 
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .lang-btn:hover { background: #e2e8f0; border-color: var(--text-secondary); }
+
+        /* Mobile Menu Button */
+        .menu-toggle { 
+            display: none; 
+            font-size: 1.4rem; 
+            color: var(--primary-color); 
+            cursor: pointer; 
+            padding: 5px;
+        }
+
+        /* --- 2. RESPONSIVE LAYOUT (Mobile & Desktop) --- */
+        @media (max-width: 900px) {
+            .menu-toggle { display: block; }
+            
+            /* Mobile Navigation Dropdown */
+            .nav-links {
+                position: absolute; 
+                top: var(--header-height); 
+                left: 0; 
+                width: 100%;
+                background: white; 
+                flex-direction: column; 
+                align-items: center;
+                gap: 0; 
+                max-height: 0; 
+                overflow: hidden;
+                transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+                box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+                border-bottom: 1px solid var(--border-color);
+            }
+            .nav-links.active { max-height: 350px; } /* يكفي لعدد العناصر */
+            .nav-links a { 
+                width: 100%; 
+                text-align: center; 
+                padding: 15px 0; 
+                border-bottom: 1px solid #f1f5f9;
+            }
+            .nav-links a.active-link::after { display: none; } /* Remove underline on mobile */
+            .nav-links a.active-link { background: #f8fafc; color: var(--accent-teal); }
+        }
+
+        /* --- 3. MAIN CONTAINER GRID --- */
+        .app-container { 
+            width: 100%; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            padding: 40px 20px; 
+            text-align: center; 
+            color: white; 
+            margin-bottom: 30px;
+        }
+        .hero-banner h1 { font-size: 1.8rem; margin-bottom: 8px; font-weight: 800; }
+        .hero-banner p { opacity: 0.9; font-size: 1rem; max-width: 600px; margin: 0 auto; }
+
+        .main-content {
+            padding: 0 20px 40px; 
+            display: grid; 
+            /* Desktop: Sidebar fixed 280px, Content takes rest */
+            grid-template-columns: 280px 1fr; 
+            gap: 24px; 
+            align-items: start;
+        }
+
+        /* Sidebar Styling */
+        .stats-card {
+            background: white; 
+            border-radius: 12px; 
+            padding: 20px;
+            box-shadow: var(--shadow-sm); 
+            border: 1px solid var(--border-color);
+            position: sticky;
+            top: 90px; /* Stick below header */
+        }
+        .stat-item { text-align: center; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #f1f5f9; }
+        .stat-item:last-child { border: none; margin: 0; padding: 0; }
+        .stat-number { font-size: 2.5rem; font-weight: 800; color: var(--secondary-color); line-height: 1; }
+        .stat-label { color: var(--text-secondary); font-size: 0.85rem; font-weight: 600; }
+
+        /* Alerts List Area */
+        .alerts-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .alerts-title { font-size: 1.4rem; font-weight: 800; color: var(--primary-color); }
+
+        /* --- 4. IMPROVED CARD DESIGN --- */
+        .alert-card {
+            background: white; 
+            border-radius: 12px; 
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px; 
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative; 
+            overflow: hidden; 
+            box-shadow: var(--shadow-sm);
+        }
+        .alert-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--secondary-color); }
+        
+        .alert-card.highlighted { 
+            animation: highlightPulse 2s ease-out infinite; 
+            border: 2px solid var(--secondary-color); 
+        }
+        @keyframes highlightPulse {
+            0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(14, 165, 233, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+        }
+
+        .card-top-strip { height: 4px; width: 100%; }
+        .danger-strip { background: #ef4444; }
+        .warning-strip { background: #f59e0b; }
+        .low-strip { background: #22c55e; }
+
+        .card-body { padding: 20px; }
+
+        .card-main-info { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: flex-start; 
+            margin-bottom: 16px; 
+            gap: 10px;
+        }
+        
+        .toxin-identity { display: flex; align-items: center; gap: 12px; flex: 1; }
+        .toxin-icon { 
+            width: 48px; height: 48px; 
+            background: #f1f5f9; 
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .toxin-names { overflow: hidden; }
+        .toxin-names h3 { 
+            font-size: 1.1rem; 
+            font-weight: 700; 
+            color: var(--primary-color); 
+            line-height: 1.3; 
+            text-align: left; 
+            direction: ltr; 
+            white-space: nowrap; 
+            text-overflow: ellipsis; 
+            overflow: hidden;
+        }
+        .toxin-names span { 
+            font-size: 0.85rem; 
+            color: var(--text-secondary); 
+            text-align: left; 
+            display: block; 
+            direction: ltr; 
+        }
+
+        .risk-badge {
+            padding: 4px 12px; 
+            border-radius: 20px; 
+            font-size: 0.75rem; 
+            font-weight: 700;
+            white-space: nowrap;
+            display: flex; align-items: center; gap: 4px;
+        }
+        .risk-high { background: var(--danger-high-bg); color: var(--danger-high-text); }
+        .risk-med { background: var(--danger-medium-bg); color: var(--danger-medium-text); }
+        .risk-low { background: var(--danger-low-bg); color: var(--danger-low-text); }
+
+        .info-grid {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
+            gap: 12px; 
+            margin-bottom: 20px;
+        }
+        
+        .info-item {
+            background: #f8fafc; 
+            padding: 12px 16px; 
+            border-radius: 8px; 
+            border: 1px solid #e2e8f0;
+        }
+        .info-label { 
+            display: block; font-size: 0.75rem; color: #64748b; font-weight: 700; 
+            margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .info-text { font-size: 0.9rem; color: #334155; line-height: 1.4; direction: ltr; text-align: left; }
+
+        .card-actions {
+            display: flex; gap: 10px; padding-top: 16px; border-top: 1px solid #e2e8f0; flex-wrap: wrap;
+        }
+        
+        .btn {
+            flex: 1; /* Make buttons expand on mobile */
+            padding: 10px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; border: none; white-space: nowrap;
+        }
+        .btn-primary { background: var(--primary-color); color: white; }
+        .btn-primary:hover { background: #0f172a; }
+        .btn-outline { background: white; border: 1px solid #e2e8f0; color: var(--text-primary); }
+        .btn-outline:hover { border-color: var(--secondary-color); color: var(--secondary-color); }
+
+        /* --- 5. RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr; /* Stack layout on mobile */
+            }
+            .sidebar { 
+                position: static; 
+                margin-bottom: 20px; 
+                display: flex; /* Show stats horizontally on mobile? */
+                flex-direction: row;
+                gap: 10px;
+                padding: 15px;
+            }
+            .stats-card { width: 100%; display: flex; justify-content: space-around; }
+            .stat-item { border-bottom: none; border-right: 1px solid #f1f5f9; padding-bottom: 0; padding-right: 10px; width: 50%; }
+            .stat-item:last-child { border-right: none; }
+            .stat-number { font-size: 2rem; }
+        }
+
+        @media (max-width: 600px) {
+            .card-main-info { flex-direction: column; align-items: flex-start; }
+            .risk-badge { margin-top: 8px; align-self: flex-start; }
+            .info-grid { grid-template-columns: 1fr; } /* Stack details */
+            .btn { width: 100%; }
+        }
+
+        /* --- Modal & Toast (Standard) --- */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(2px); z-index: 2000;
+            align-items: center; justify-content: center; padding: 15px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-doc {
+            background: white; width: 100%; max-width: 650px; max-height: 85vh;
+            border-radius: 12px; overflow-y: auto; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            display: flex; flex-direction: column;
+        }
+        .doc-header { padding: 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: start; }
+        .doc-title h2 { font-size: 1.4rem; direction: ltr; text-align: left; }
+        .doc-body { padding: 20px; }
+        .doc-section { margin-bottom: 20px; }
+        .alert-box { padding: 12px; border-radius: 6px; margin-top: 6px; direction: ltr; text-align: left; font-size: 0.9rem; }
+        .alert-box.red { background: #fef2f2; border-left: 3px solid #ef4444; color: #991b1b; }
+        .alert-box.green { background: #f0fdf4; border-left: 3px solid #22c55e; color: #166534; }
+        .doc-footer { padding: 15px 20px; border-top: 1px solid #e2e8f0; background: #f8fafc; display: flex; justify-content: flex-end; gap: 10px; }
+        
+        .toast {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px);
+            background: #1e293b; color: white; padding: 10px 20px; border-radius: 50px;
+            font-size: 0.9rem; opacity: 0; transition: all 0.3s; z-index: 3000; display: flex; align-items: center; gap: 10px;
+            width: max-content; max-width: 90%;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        /* LTR Overrides */
+        html[dir="ltr"] .nav-links a { font-family: 'Poppins', sans-serif; }
+        html[dir="ltr"] body { font-family: 'Poppins', sans-serif; }
+        html[dir="ltr"] .alert-box, html[dir="ltr"] .doc-content { text-align: left; }
+        html[dir="ltr"] .sidebar .stat-item { border-right: none; border-left: 1px solid #f1f5f9; } /* For Mobile Stats */
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <a href="home_page.html" class="logo-link">
+                <img src="final.png" alt="LiPH Logo" class="header-logo">
+            </a>
+        </div>
+
+        <div class="nav-links" id="nav-links">
+            <a href="home_page.html" data-i18n="nav_home">الرئيسية</a>
+            <a href="index.html" data-i18n="nav_search">البحث</a>
+            <a href="ai.html" data-i18n="nav_ai">مساعد الطوارئ AI</a>
+            <a href="cam.html" data-i18n="nav_cam">البحث بالكاميرا</a>
+            <a href="alert.html" class="active-link" data-i18n="nav_alert">تنبيه التفاعلات</a>
+        </div>
+
+        <div class="header-right">
+            <button id="langToggle" class="lang-btn">
+                <span id="langIcon">🇺🇸</span>
+                <span id="langText">English</span>
+            </button>
+            <div class="menu-toggle" id="mobile-menu"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <div class="hero-banner">
+            <h1 data-i18n="hero_title">بروتوكولات السموم والطوارئ</h1>
+            <p data-i18n="hero_desc">قاعدة بيانات طبية شاملة للإجراءات الفورية والتفاعلات الدوائية</p>
+        </div>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="stats-card">
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalAlerts">0</div>
+                        <div class="stat-label" data-i18n="stat_protocols">بروتوكول مسجل</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" style="color: #ef4444;">8</div>
+                        <div class="stat-label" data-i18n="stat_high_risk">مواد عالية الخطورة</div>
+                    </div>
+                </div>
+            </aside>
+
+            <main>
+                <div class="alerts-header">
+                    <h2 class="alerts-title" data-i18n="list_title">القائمة الكاملة</h2>
+                </div>
+                <div id="alertsContainer">
+                    </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="protocolModal" class="modal-overlay">
+        <div class="modal-doc" id="modalContent"></div>
+    </div>
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle" style="color: #4ade80;"></i>
+        <span id="toastMsg">تم النسخ!</span>
+    </div>
+
+    <script>
+        // --- 1. CONFIG & TRANSLATIONS ---
+        const translations = {
+            ar: {
+                nav_home: "الرئيسية", nav_search: "البحث", nav_ai: "مساعد الطوارئ AI", nav_cam: "البحث بالكاميرا", nav_alert: "تنبيه التفاعلات",
+                hero_title: "بروتوكولات السموم والطوارئ", hero_desc: "قاعدة بيانات طبية شاملة للإجراءات الفورية والتفاعلات الدوائية",
+                stat_protocols: "بروتوكول مسجل", stat_high_risk: "مواد عالية الخطورة", list_title: "القائمة الكاملة",
+                lbl_symptoms: "الأعراض (SYMPTOMS)", lbl_first_aid: "الإسعافات الأولية (FIRST AID)",
+                lbl_protocol_btn: "البروتوكول الكامل", lbl_share_btn: "مشاركة الرابط",
+                lbl_mechanism: "آلية السمية (Mechanism)", lbl_clinical: "الأعراض السريرية (Clinical)",
+                lbl_management: "استراتيجية العلاج (Management)", lbl_antidote: "الترياق (Antidote):", lbl_toxic_dose: "الجرعة السامة (Toxic Dose):",
+                lbl_decon: "الإسعافات وإزالة التلوث", btn_print: "طباعة / PDF", btn_close: "إغلاق",
+                toast_success: "تم نسخ الرابط بنجاح!", toast_error: "حدث خطأ"
+            },
+            en: {
+                nav_home: "Home", nav_search: "Search", nav_ai: "AI Assistant", nav_cam: "Camera Search", nav_alert: "Drug Alerts",
+                hero_title: "Toxicology & Emergency Protocols", hero_desc: "Comprehensive database for immediate actions and drug interactions",
+                stat_protocols: "Registered Protocols", stat_high_risk: "High Risk Substances", list_title: "Full Database",
+                lbl_symptoms: "SYMPTOMS", lbl_first_aid: "FIRST AID (IMMEDIATE)",
+                lbl_protocol_btn: "Full Protocol", lbl_share_btn: "Share Link",
+                lbl_mechanism: "Mechanism of Toxicity", lbl_clinical: "Clinical Presentation",
+                lbl_management: "Management Strategy", lbl_antidote: "Antidote:", lbl_toxic_dose: "Toxic Dose:",
+                lbl_decon: "First Aid & Decontamination", btn_print: "Print / PDF", btn_close: "Close",
+                toast_success: "Link copied successfully!", toast_error: "Error copying link"
+            }
+        };
+
+        let currentLang = localStorage.getItem('liph_lang') || 'ar';
+
+        function updateLanguageUI() {
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            
+            const langIcon = document.getElementById('langIcon');
+            const langText = document.getElementById('langText');
+            if (currentLang === 'ar') {
+                langIcon.textContent = '🇺🇸'; langText.textContent = 'English';
+            } else {
+                langIcon.textContent = '🇸🇦'; langText.textContent = 'عربي';
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) el.textContent = translations[currentLang][key];
+            });
+            renderAlerts();
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            localStorage.setItem('liph_lang', currentLang);
+            updateLanguageUI();
+        }
+
+        // --- 2. DATA (UNCHANGED) ---
+        const alertsData = [
+            { id: 1, category: "Medication", name: "Paracetamol", generic: "Acetaminophen", icon: "💊", mechanism: "NAPQI formation with glutathione depletion (hepatotoxic).", symptoms: "Nausea, vomiting, right upper quadrant pain, jaundice.", first_aid: "Activated charcoal within 2hr, monitor levels and LFTs.", antidote: "N-acetylcysteine (NAC)", level: "High", toxic_dose: "≥150 mg/kg or (child), >12 g (adult)" },
+            { id: 2, category: "Medication", name: "Aspirin", generic: "Acetylsalicylic acid", icon: "💊", mechanism: "Uncouples oxidative phosphorylation.", symptoms: "Tinnitus, hyperventilation, acid base imbalance, diaphoresis, confusion.", first_aid: "Activated charcoal within 2hr, correct fluids and acid-base; monitor levels.", antidote: "Sodium bicarbonate", level: "Intermediate-High", toxic_dose: ">150 mg/kg (adult)" },
+            { id: 3, category: "Medication", name: "Ibuprofen", generic: "Ibuprofen", icon: "💊", mechanism: "Excessive COX inhibition.", symptoms: "GI bleeding, renal impairment, hypotension, rash.", first_aid: "Activated charcoal within 2hr, monitor renal function, don't induce vomiting.", antidote: "Supportive Care", level: "Low-Intermediate", toxic_dose: ">400 mg/kg" },
+            { id: 4, category: "Medication", name: "Amitriptyline", generic: "Amitriptyline", icon: "💊", mechanism: "Anticholinergic and cardiac Na channel blockade.", symptoms: "Dry mouth, blurred vision, hypotension, seizures, arrhythmias.", first_aid: "Airway support, activated charcoal within 2hr, ECG monitoring, sodium bicarbonate.", antidote: "Sodium bicarbonate", level: "High", toxic_dose: ">10–20 mg/kg" },
+            { id: 5, category: "Medication", name: "Metformin", generic: "Metformin", icon: "💊", mechanism: "Impaired mitochondrial oxidative phosphorylation.", symptoms: "Nausea, vomiting, abdominal pain, lactic acidosis.", first_aid: "IV fluids, monitor lactate, dialysis, sodium bicarbonate, activated charcoal within 2hr.", antidote: "Supportive / Hemodialysis", level: "Intermediate", toxic_dose: "Variable (Depends on renal function)" },
+            { id: 6, category: "Medication", name: "Diazepam", generic: "Diazepam", icon: "💊", mechanism: "GABA-A potentiation.", symptoms: "Drowsiness, ataxia, confusion, respiratory depression.", first_aid: "Airway and breathing support, IV fluid, do not induce vomiting.", antidote: "Flumazenil", level: "Low-Intermediate", toxic_dose: "Variable" },
+            { id: 7, category: "Medication", name: "Morphine", generic: "Morphine", icon: "💊", mechanism: "Mu-opioid receptor antagonism.", symptoms: "Respiratory depression, pinpoint pupils, sedation, constipation.", first_aid: "Airway support, CPR, do not induce vomiting.", antidote: "Naloxone", level: "High", toxic_dose: "Dose-dependent" },
+            { id: 8, category: "Plant", name: "Foxglove", generic: "Digitalis purpurea", icon: "🌿", mechanism: "Na+/K+ ATPase inhibition.", symptoms: "GI upset, visual changes (yellow spots), bradycardia, arrhythmias.", first_aid: "Activated charcoal within 2hr; ECG monitoring.", antidote: "Digoxin-specific Fab", level: "High", toxic_dose: "Variable" },
+            { id: 9, category: "Pesticide", name: "Malathion", generic: "Organophosphates", icon: "☠️", mechanism: "Irreversible inhibition of acetylcholinesterase.", symptoms: "Salivation, miosis, bronchospasm, changes in heart rate, seizures.", first_aid: "Decontaminate (remove clothing, wash skin), airway support.", antidote: "Atropine and pralidoxime (2-PAM)", level: "High", toxic_dose: "Depending on compound and route" },
+            { id: 10, category: "Animal", name: "Scorpion sting", generic: "Scorpion venom", icon: "🦂", mechanism: "Autonomic storm, neuromuscular excitation.", symptoms: "Pain, paresthesia, sweating, hypertension or hypotension.", first_aid: "Clean wound, analgesia, monitor vitals, support airway.", antidote: "Antivenom", level: "Intermediate-High", toxic_dose: "N/A" },
+            { id: 11, category: "Solvent", name: "Methanol", generic: "Methanol", icon: "🧪", mechanism: "Metabolized to formaldehyde and formic acid.", symptoms: "Headache, nausea, vomiting, metabolic acidosis, visual loss.", first_aid: "Do not wait — hemodialysis, supportive care.", antidote: "Fomepizole / Ethanol", level: "High", toxic_dose: "10 mL (blindness); 30 mL (fatal)" },
+            { id: 12, category: "Detergent", name: "Household bleach", generic: "Sodium hypochlorite", icon: "🧼", mechanism: "Corrosive oxidation.", symptoms: "Oral pain, vomiting, burns, cough, dyspnea.", first_aid: "Don't induce vomiting; rinse mouth, remove contaminated clothing, flush eyes for 15 min.", antidote: "Supportive Care", level: "Intermediate", toxic_dose: "Concentration-dependent" },
+            { id: 13, category: "Detergent", name: "Dishwashing liquid", generic: "Surfactants", icon: "🧼", mechanism: "Local irritant.", symptoms: "Nausea, vomiting, diarrhea, respiratory distress.", first_aid: "Irrigate continuously with water, don't induce vomiting, remove contaminated clothing.", antidote: "Supportive Care", level: "Low-Intermediate", toxic_dose: "N/A" }
+        ];
+
+        // --- 3. RENDERING ---
+        function getSeverityInfo(level) {
+            if (level.includes("High")) return { class: "danger-strip", badge: "risk-high" };
+            if (level.includes("Low")) return { class: "low-strip", badge: "risk-low" };
+            return { class: "warning-strip", badge: "risk-med" };
+        }
+
+        function renderAlerts() {
+            const container = document.getElementById('alertsContainer');
+            const totalEl = document.getElementById('totalAlerts');
+            if(totalEl) totalEl.textContent = alertsData.length;
+            const t = translations[currentLang];
+
+            container.innerHTML = alertsData.map(item => {
+                const severity = getSeverityInfo(item.level);
+                return `
+                <div class="alert-card" id="alert-${item.id}">
+                    <div class="card-top-strip ${severity.class}"></div>
+                    <div class="card-body">
+                        <div class="card-main-info">
+                            <div class="toxin-identity">
+                                <div class="toxin-icon">${item.icon}</div>
+                                <div class="toxin-names">
+                                    <h3>${item.name}</h3>
+                                    <span>${item.generic}</span>
+                                </div>
+                            </div>
+                            <div class="risk-badge ${severity.badge}">
+                                <i class="fas fa-exclamation-triangle"></i> ${item.level}
+                            </div>
+                        </div>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label">${t.lbl_symptoms}</span>
+                                <div class="info-text">${item.symptoms}</div>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">${t.lbl_first_aid}</span>
+                                <div class="info-text">${item.first_aid}</div>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-primary" onclick="openProtocol(${item.id})">
+                                <i class="fas fa-file-medical-alt"></i> ${t.lbl_protocol_btn}
+                            </button>
+                            <button class="btn btn-outline" onclick="shareAlert(${item.id})">
+                                <i class="fas fa-link"></i> ${t.lbl_share_btn}
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // --- 4. MODAL & SHARE ---
+        function openProtocol(id) {
+            const item = alertsData.find(d => d.id === id);
+            const modal = document.getElementById('protocolModal');
+            const content = document.getElementById('modalContent');
+            const t = translations[currentLang];
+
+            content.innerHTML = `
+                <div class="doc-header">
+                    <div class="doc-title">
+                        <h2>${item.name} Protocol</h2>
+                        <div style="font-size:0.85rem; color:#64748b;">${item.generic} | ${item.category}</div>
+                    </div>
+                    <button class="close-btn" onclick="closeModal()" style="font-size:1.5rem; border:none; background:none; cursor:pointer;"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="doc-body">
+                    <div class="doc-section">
+                        <div style="font-weight:700; color:#0ea5e9; text-transform:uppercase; font-size:0.85rem; margin-bottom:5px;">${t.lbl_mechanism}</div>
+                        <div class="doc-content" style="font-size:0.95rem;">${item.mechanism}</div>
+                    </div>
+                    <div class="doc-section">
+                        <div style="font-weight:700; color:#0ea5e9; text-transform:uppercase; font-size:0.85rem; margin-bottom:5px;">${t.lbl_clinical}</div>
+                        <div class="doc-content" style="font-size:0.95rem;">${item.symptoms}</div>
+                    </div>
+                    <div class="doc-section">
+                        <div style="font-weight:700; color:#0ea5e9; text-transform:uppercase; font-size:0.85rem; margin-bottom:5px;">${t.lbl_management}</div>
+                        <div class="alert-box red"><strong>${t.lbl_antidote}</strong> ${item.antidote}</div>
+                        <div class="alert-box" style="background:#f8fafc; border:1px solid #e2e8f0;"><strong>${t.lbl_toxic_dose}</strong> ${item.toxic_dose}</div>
+                    </div>
+                    <div class="doc-section">
+                        <div style="font-weight:700; color:#0ea5e9; text-transform:uppercase; font-size:0.85rem; margin-bottom:5px;">${t.lbl_decon}</div>
+                        <div class="alert-box green">${item.first_aid}</div>
+                    </div>
+                </div>
+                <div class="doc-footer">
+                    <button class="btn btn-outline" onclick="window.print()"><i class="fas fa-print"></i> ${t.btn_print}</button>
+                    <button class="btn btn-primary" onclick="closeModal()">${t.btn_close}</button>
+                </div>`;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('protocolModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function shareAlert(id) {
+            const baseUrl = window.location.href.split('#')[0];
+            const deepLink = `${baseUrl}#alert-${id}`;
+            const t = translations[currentLang];
+            navigator.clipboard.writeText(deepLink).then(() => showToast(t.toast_success)).catch(() => showToast(t.toast_error, true));
+        }
+
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.querySelector('span').textContent = msg;
+            toast.querySelector('i').style.color = isError ? '#ef4444' : '#4ade80';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // --- 5. INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('langToggle').addEventListener('click', toggleLanguage);
+            document.getElementById('mobile-menu').addEventListener('click', () => {
+                document.getElementById('nav-links').classList.toggle('active');
+            });
+            updateLanguageUI();
+            
+            if (window.location.hash) {
+                const target = document.getElementById(window.location.hash.substring(1));
+                if (target) {
+                    setTimeout(() => {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        target.classList.add('highlighted');
+                        setTimeout(() => target.classList.remove('highlighted'), 2000);
+                    }, 500);
+                }
+            }
+        });
+        window.onclick = e => { if(e.target == document.getElementById('protocolModal')) closeModal(); }
+    </script>
+</body>
+</html>

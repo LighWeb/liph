@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiPH - Intelligent Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-blue: #0f204b;
+            --accent-teal: #2abfba;
+            --gradient-text: linear-gradient(135deg, #0f204b 0%, #2abfba 100%);
+            --gradient-bg: linear-gradient(135deg, #0f204b 0%, #1a3a6c 100%);
+            --text-grey: #666;
+            --bg-white: #ffffff;
+            --bg-light: #f9fbfd;
+            --header-height: 70px; /* Matched to index.html */
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --primary-color: #1e293b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+
+        body {
+            font-family: 'Poppins', 'Cairo', sans-serif;
+            background-color: var(--bg-white);
+            color: var(--primary-blue);
+            min-height: 100vh;
+            display: flex; flex-direction: column; overflow-x: hidden;
+        }
+
+        /* --- Header Style (From Index) --- */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 20px; height: var(--header-height); 
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+            position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid var(--border-color); box-shadow: var(--shadow-sm);
+        }
+        .header-left, .header-right { display: flex; align-items: center; gap: 15px; }
+        .header-logo { height: 40px; width: auto; object-fit: contain; }
+        .nav-links { display: flex; gap: 25px; font-size: 0.95rem; font-weight: 600; color: var(--text-grey); }
+        .nav-links a { text-decoration: none; color: inherit; transition: color 0.3s; position: relative; padding: 5px 0; }
+        .nav-links a:hover, .nav-links a.active-link { color: var(--accent-teal); }
+        .nav-links a.active-link::after { content: ''; position: absolute; bottom: 0; right: 0; width: 100%; height: 2px; background: var(--accent-teal); }
+        .lang-btn {
+            background: #f1f5f9; border: 1px solid var(--border-color);
+            padding: 6px 14px; border-radius: 20px; cursor: pointer;
+            font-family: inherit; font-weight: 600; font-size: 0.85rem;
+            display: flex; align-items: center; gap: 8px; transition: all 0.2s;
+        }
+        .menu-toggle { display: none; font-size: 1.4rem; color: var(--primary-color); cursor: pointer; padding: 5px; }
+
+        @media (max-width: 900px) {
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: absolute; top: var(--header-height); left: 0; width: 100%;
+                background: white; flex-direction: column; align-items: center;
+                gap: 0; max-height: 0; overflow: hidden;
+                transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+                box-shadow: 0 10px 10px rgba(0,0,0,0.05); border-bottom: 1px solid var(--border-color);
+            }
+            .nav-links.active { max-height: 350px; }
+            .nav-links a { width: 100%; text-align: center; padding: 15px 0; border-bottom: 1px solid #f1f5f9; }
+            .nav-links a.active-link::after { display: none; }
+        }
+
+        /* --- Hero Section --- */
+        .hero-container {
+            min-height: 85vh; 
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 40px 5%; position: relative; gap: 40px;
+        }
+        .hero-text { width: 50%; z-index: 2; }
+        .slogan-small {
+            font-size: 0.9rem; font-weight: 600; color: var(--accent-teal);
+            margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;
+            display: inline-block; background: rgba(42, 191, 186, 0.1);
+            padding: 5px 15px; border-radius: 20px;
+        }
+        .main-title {
+            font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.2;
+            margin-bottom: 20px; color: var(--primary-blue);
+        }
+        .main-desc {
+            font-size: clamp(1rem, 2vw, 1.2rem); color: var(--text-grey);
+            line-height: 1.8; margin-bottom: 40px;
+            border-left: 4px solid var(--accent-teal); padding-left: 20px; max-width: 600px;
+        }
+        html[dir="rtl"] .main-desc { border-left: none; border-right: 4px solid var(--accent-teal); padding-left: 0; padding-right: 20px; }
+
+        .hero-btns { display: flex; gap: 15px; }
+        .btn {
+            padding: 12px 30px; border-radius: 50px; font-weight: 700; text-decoration: none;
+            transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 10px;
+        }
+        .btn-primary { background: var(--primary-blue); color: white; box-shadow: 0 10px 20px rgba(15, 32, 75, 0.2); }
+        .btn-primary:hover { transform: translateY(-3px); background: #1a3a6c; }
+        .btn-outline { border: 2px solid var(--primary-blue); color: var(--primary-blue); }
+        .btn-outline:hover { background: var(--primary-blue); color: white; }
+
+        .hero-visual { width: 45%; display: flex; justify-content: center; align-items: center; position: relative; }
+        .hero-visual img { width: 100%; max-width: 500px; height: auto; animation: float 6s ease-in-out infinite; }
+        .bg-lines {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(42, 191, 186, 0.03) 10px, rgba(42, 191, 186, 0.03) 11px);
+            z-index: 0; pointer-events: none;
+        }
+
+        /* --- Quick Access --- */
+        .quick-access-bar {
+            background: #fff; padding: 40px 5%;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px; transform: translateY(-50px); z-index: 10; position: relative; margin-bottom: -50px;
+            border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+        .service-card {
+            background: white; padding: 25px; border-radius: 15px; text-decoration: none;
+            color: var(--primary-blue); transition: all 0.3s ease; border: 1px solid rgba(0,0,0,0.02);
+            display: flex; flex-direction: column; align-items: flex-start;
+        }
+        .service-card:hover { transform: translateY(-10px); border-color: var(--accent-teal); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .serv-icon-box {
+            width: 50px; height: 50px; background: rgba(42, 191, 186, 0.1); border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; margin-bottom: 15px;
+            color: var(--accent-teal); font-size: 1.2rem; transition: 0.3s;
+        }
+        .service-card:hover .serv-icon-box { background: var(--accent-teal); color: white; }
+        .serv-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 5px; }
+        .serv-desc { font-size: 0.85rem; color: var(--text-grey); line-height: 1.5; }
+
+        /* --- Features & Stats --- */
+        .features-section { padding: 100px 5%; background-color: var(--bg-light); text-align: center; }
+        .section-head { margin-bottom: 60px; }
+        .section-head h2 { font-size: 2rem; color: var(--primary-blue); margin-bottom: 15px; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .feature-box { background: white; padding: 40px; border-radius: 20px; text-align: start; transition: 0.3s; }
+        .feature-box:hover { box-shadow: 0 15px 40px rgba(0,0,0,0.08); }
+        .ft-icon { font-size: 2.5rem; color: var(--primary-blue); margin-bottom: 20px; }
+        
+        .stats-bar {
+            background: var(--gradient-bg); padding: 60px 5%; color: white;
+            display: flex; justify-content: space-around; flex-wrap: wrap; text-align: center; gap: 30px;
+        }
+        .stat-item h3 { font-size: 2.5rem; font-weight: 800; margin-bottom: 5px; color: var(--accent-teal); }
+
+        /* --- Footer --- */
+        .main-footer { background: #0a1635; color: white; padding: 70px 5% 30px; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 50px; }
+        .footer-col h4 { color: var(--accent-teal); margin-bottom: 25px; font-size: 1.2rem; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 15px; }
+        .footer-links a { color: #ccc; text-decoration: none; transition: 0.3s; display: inline-block; }
+        .footer-links a:hover { color: var(--accent-teal); transform: translateX(5px); }
+        .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; color: #777; font-size: 0.9rem; }
+
+        @media (max-width: 900px) {
+            .hero-container { flex-direction: column-reverse; text-align: center; justify-content: center; padding-top: 40px; min-height: auto; }
+            .hero-text, .hero-visual { width: 100%; }
+            .main-desc { border: none; border-bottom: 3px solid var(--accent-teal); padding: 0 0 15px 0; margin: 0 auto 30px auto; width: fit-content; }
+            .hero-btns { justify-content: center; }
+            .quick-access-bar { transform: translateY(0); margin-bottom: 0; }
+        }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+    </style>
+</head>
+<body>
+
+    <div class="bg-lines"></div>
+
+    <header>
+        <div class="header-left">
+            <a href="home_page.html" class="logo-link">
+                <img src="final.png" alt="LiPH Logo" class="header-logo">
+            </a>
+        </div>
+        <div class="nav-links" id="nav-links">
+            <a href="home_page.html" class="active-link" data-i18n="nav_home">الرئيسية</a>
+            <a href="index.html" data-i18n="nav_search">البحث</a>
+            <a href="ai.html" data-i18n="nav_ai">مساعد الطوارئ AI</a>
+            <a href="cam.html" data-i18n="nav_cam">البحث بالكاميرا</a>
+            <a href="alert.html" data-i18n="nav_alert">تنبيه التفاعلات</a>
+        </div>
+        <div class="header-right">
+            <button id="langToggle" class="lang-btn">
+                <span id="langIcon">🇸🇦</span>
+                <span id="langText">عربي</span>
+            </button>
+            <div class="menu-toggle" id="mobile-menu"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </header>
+
+    <section class="hero-container">
+        <div class="hero-text">
+            <div class="slogan-small">Detect Faster. Act Smarter.</div>
+            <h1 class="main-title" data-i18n="hero_title">Integrated AI Platform for Poisoning Prevention</h1>
+            <p class="main-desc" data-i18n="hero_desc">
+                Intelligent system analyzing toxins, predicting risks, and providing immediate medical guidance to save lives.
+            </p>
+            <div class="hero-btns">
+                <a href="ai.html" class="btn btn-primary">
+                    <i class="fa-solid fa-robot"></i>
+                    <span data-i18n="btn_start">Start Diagnosis</span>
+                </a>
+                <a href="#features" class="btn btn-outline">
+                    <span data-i18n="btn_learn">Learn More</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <img src="final.png" alt="LiPH Platform">
+        </div>
+    </section>
+
+    <div class="quick-access-bar">
+        <a href="index.html" class="service-card">
+            <div class="serv-icon-box"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+            <div class="serv-title" data-i18n="srv_toxin_title">Toxin Analysis</div>
+            <div class="serv-desc" data-i18n="srv_toxin_desc">Comprehensive database for immediate search.</div>
+        </a>
+        <a href="ai.html" class="service-card">
+            <div class="serv-icon-box"><i class="fa-solid fa-user-doctor"></i></div>
+            <div class="serv-title" data-i18n="srv_ai_title">Emergency Assistant</div>
+            <div class="serv-desc" data-i18n="srv_ai_desc">Smart chat system for first aid.</div>
+        </a>
+        <a href="cam.html" class="service-card">
+            <div class="serv-icon-box"><i class="fa-solid fa-camera-rotate"></i></div>
+            <div class="serv-title" data-i18n="srv_cam_title">Visual ID</div>
+            <div class="serv-desc" data-i18n="srv_cam_desc">Scan meds and plants via camera.</div>
+        </a>
+        <a href="alert.html" class="service-card">
+            <div class="serv-icon-box"><i class="fa-solid fa-capsules"></i></div>
+            <div class="serv-title" data-i18n="srv_alert_title">Drug Interactions</div>
+            <div class="serv-desc" data-i18n="srv_alert_desc">Detect dangerous conflicts.</div>
+        </a>
+    </div>
+
+    <section class="features-section" id="features">
+        <div class="section-head">
+            <h2 data-i18n="feat_head">Why Choose LiPH?</h2>
+            <p data-i18n="feat_sub">Advanced technical solutions to reduce medical errors and speed up emergency response.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-box">
+                <i class="fa-solid fa-bolt ft-icon"></i>
+                <h3 data-i18n="feat_1_title">Fast Response</h3>
+                <p data-i18n="feat_1_desc">Immediate analysis and treatment protocols in seconds.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fa-solid fa-brain ft-icon"></i>
+                <h3 data-i18n="feat_2_title">AI Precision</h3>
+                <p data-i18n="feat_2_desc">Advanced algorithms to identify drugs and chemicals.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fa-solid fa-shield-heart ft-icon"></i>
+                <h3 data-i18n="feat_3_title">Proactive Protection</h3>
+                <p data-i18n="feat_3_desc">Early warnings about dangerous interactions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-bar">
+        <div class="stat-item">
+            <h3>+5000</h3>
+            <p data-i18n="stat_1">Substances</p>
+        </div>
+        <div class="stat-item">
+            <h3>24/7</h3>
+            <p data-i18n="stat_2">Instant Support</p>
+        </div>
+        <div class="stat-item">
+            <h3>99%</h3>
+            <p data-i18n="stat_3">Accuracy</p>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <img src="final.png" alt="Logo" style="height: 40px; margin-bottom: 20px; filter: brightness(0) invert(1);">
+                <p style="opacity: 0.7; line-height: 1.6;" data-i18n="footer_desc">
+                    LiPH is your smart companion for poisoning protection, combining medical expertise with AI for a safer environment.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_links">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="home_page.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="ai.html" data-i18n="nav_ai">AI Diagnosis</a></li>
+                    <li><a href="index.html" data-i18n="nav_search">Database</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_contact">Contact Us</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fa-solid fa-envelope"></i> LIPHtox@outlook.com</a></li>
+                    <li><a href="#"><i class="fa-solid fa-phone"></i> +966567771503</a></li>
+                    <li><a href="#"><i class="fa-solid fa-location-dot"></i> <span data-i18n="footer_loc">KSA, Makkah</span></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 LiPH Platform. <span data-i18n="copyright">All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            ar: {
+                nav_home: "الرئيسية", nav_search: "البحث", nav_ai: "مساعد الطوارئ AI", nav_cam: "البحث بالكاميرا", nav_alert: "تنبيه التفاعلات",
+                hero_title: "منظومة ذكية متكاملة للحماية من السموم",
+                hero_desc: "منظومة ذكية متكاملة تعمل بالذكاء الاصطناعي لتحليل السموم، التنبؤ بالمخاطر، وتقديم إرشادات طبية فورية لحماية الأرواح.",
+                btn_start: "ابدأ التشخيص", btn_learn: "تعرف علينا",
+                srv_toxin_title: "تحليل السموم", srv_toxin_desc: "قاعدة بيانات شاملة للبحث الفوري.",
+                srv_ai_title: "مساعد الطوارئ", srv_ai_desc: "نظام محادثة ذكي للإسعافات الأولية.",
+                srv_cam_title: "التعرف البصري", srv_cam_desc: "مسح الأدوية والنباتات بالكاميرا.",
+                srv_alert_title: "تفاعل الأدوية", srv_alert_desc: "كشف التعارضات الخطيرة.",
+                feat_head: "لماذا تختار منصة LiPH؟", feat_sub: "نقدم حلولاً تقنية متقدمة لتقليل الأخطاء الطبية وتسريع الاستجابة.",
+                feat_1_title: "سرعة الاستجابة", feat_1_desc: "تحليل فوري للحالة وتقديم البروتوكول العلاجي.",
+                feat_2_title: "دقة الذكاء الاصطناعي", feat_2_desc: "خوارزميات متطورة للتعرف على الأدوية والمواد.",
+                feat_3_title: "حماية استباقية", feat_3_desc: "تنبيهات مبكرة عن التفاعلات الدوائية الخطيرة.",
+                stat_1: "مادة مسجلة", stat_2: "دعم فوري", stat_3: "دقة التحليل",
+                footer_desc: "منصة LiPH هي رفيقك الذكي للحماية من مخاطر التسمم، ندمج بين الخبرة الطبية وتقنيات الذكاء الاصطناعي لبيئة أكثر أماناً.",
+                footer_links: "روابط سريعة", footer_contact: "تواصل معنا", footer_loc: "السعودية، مكة المكرمة", copyright: "جميع الحقوق محفوظة."
+            },
+            en: {
+                nav_home: "Home", nav_search: "Search", nav_ai: "AI Assistant", nav_cam: "Camera Search", nav_alert: "Drug Alerts",
+                hero_title: "Integrated AI Platform for Poisoning Prevention",
+                hero_desc: "Intelligent system analyzing toxins, predicting risks, and providing immediate medical guidance to save lives.",
+                btn_start: "Start Diagnosis", btn_learn: "Learn More",
+                srv_toxin_title: "Toxin Analysis", srv_toxin_desc: "Comprehensive database for immediate search.",
+                srv_ai_title: "Emergency Assistant", srv_ai_desc: "Smart chat system for first aid.",
+                srv_cam_title: "Visual ID", srv_cam_desc: "Scan meds and plants via camera.",
+                srv_alert_title: "Drug Interactions", srv_alert_desc: "Detect dangerous conflicts.",
+                feat_head: "Why Choose LiPH?", feat_sub: "Advanced technical solutions to reduce medical errors and speed up emergency response.",
+                feat_1_title: "Fast Response", feat_1_desc: "Immediate analysis and treatment protocols.",
+                feat_2_title: "AI Precision", feat_2_desc: "Advanced algorithms to identify drugs and substances.",
+                feat_3_title: "Proactive Protection", feat_3_desc: "Early warnings about dangerous interactions.",
+                stat_1: "Substances", stat_2: "Instant Support", stat_3: "Accuracy",
+                footer_desc: "LiPH is your smart companion for poisoning protection, combining medical expertise with AI for a safer environment.",
+                footer_links: "Quick Links", footer_contact: "Contact Us", footer_loc: "KSA, Makkah", copyright: "All rights reserved."
+            }
+        };
+
+        let currentLang = localStorage.getItem('liph_lang') || 'en'; // Default English
+
+        function updateLanguageUI() {
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            
+            const langIcon = document.getElementById('langIcon');
+            const langText = document.getElementById('langText');
+            if (currentLang === 'ar') {
+                langIcon.textContent = '🇺🇸'; langText.textContent = 'English';
+            } else {
+                langIcon.textContent = '🇸🇦'; langText.textContent = 'عربي';
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) el.textContent = translations[currentLang][key];
+            });
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            localStorage.setItem('liph_lang', currentLang);
+            updateLanguageUI();
+        }
+
+        document.getElementById('langToggle').addEventListener('click', toggleLanguage);
+        document.getElementById('mobile-menu').addEventListener('click', () => {
+            document.getElementById('nav-links').classList.toggle('active');
+        });
+        updateLanguageUI();
+    </script>
+</body>
+</html>
