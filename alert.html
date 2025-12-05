@@ -11,7 +11,7 @@
         :root {
             --primary-blue: #0f204b;
             --accent-teal: #2abfba;
-            --header-height: 70px; /* تقليل ارتفاع الهيدر قليلاً */
+            --header-height: 70px;
             --text-grey: #666;
             --primary-color: #1e293b;
             --secondary-color: #0ea5e9;
@@ -30,7 +30,6 @@
             
             --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
             --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
-            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; outline: none; -webkit-tap-highlight-color: transparent; }
@@ -42,124 +41,66 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            overflow-x: hidden; /* منع التمرير الأفقي */
+            overflow-x: hidden;
         }
 
-        /* --- 1. IMPROVED HEADER --- */
+        /* --- HEADER --- */
         header {
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center;
-            padding: 0 20px; 
-            height: var(--header-height); 
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 20px; height: var(--header-height); 
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
-            position: sticky; 
-            top: 0; 
-            z-index: 1000;
+            position: sticky; top: 0; z-index: 1000;
             border-bottom: 1px solid var(--border-color);
             box-shadow: var(--shadow-sm);
         }
 
-        .header-left { display: flex; align-items: center; gap: 15px; }
-        .header-right { display: flex; align-items: center; gap: 15px; }
-
+        .header-left, .header-right { display: flex; align-items: center; gap: 15px; }
         .header-logo { height: 40px; width: auto; object-fit: contain; }
         .logo-link { text-decoration: none; display: flex; align-items: center; }
 
-        /* Desktop Nav */
         .nav-links { 
-            display: flex; 
-            gap: 25px; 
-            font-size: 0.95rem; 
-            font-weight: 600; 
-            color: var(--text-grey); 
+            display: flex; gap: 25px; font-size: 0.95rem; font-weight: 600; color: var(--text-grey); 
         }
         .nav-links a { 
-            text-decoration: none; 
-            color: inherit; 
-            transition: color 0.3s; 
-            position: relative; 
-            padding: 5px 0;
+            text-decoration: none; color: inherit; transition: color 0.3s; position: relative; padding: 5px 0;
         }
         .nav-links a:hover, .nav-links a.active-link { color: var(--accent-teal); }
         .nav-links a.active-link::after {
             content: ''; position: absolute; bottom: 0; right: 0; width: 100%; height: 2px; background: var(--accent-teal);
         }
 
-        /* Language Button */
         .lang-btn {
-            background: #f1f5f9; 
-            border: 1px solid var(--border-color);
-            padding: 6px 14px; 
-            border-radius: 20px; 
-            cursor: pointer;
-            font-family: inherit; 
-            font-weight: 600; 
-            font-size: 0.85rem;
-            display: flex; 
-            align-items: center; 
-            gap: 8px;
-            transition: all 0.2s;
+            background: #f1f5f9; border: 1px solid var(--border-color);
+            padding: 6px 14px; border-radius: 20px; cursor: pointer;
+            font-family: inherit; font-weight: 600; font-size: 0.85rem;
+            display: flex; align-items: center; gap: 8px; transition: all 0.2s;
         }
-        .lang-btn:hover { background: #e2e8f0; border-color: var(--text-secondary); }
+        .lang-btn:hover { background: #e2e8f0; }
+        .menu-toggle { display: none; font-size: 1.4rem; color: var(--primary-color); cursor: pointer; }
 
-        /* Mobile Menu Button */
-        .menu-toggle { 
-            display: none; 
-            font-size: 1.4rem; 
-            color: var(--primary-color); 
-            cursor: pointer; 
-            padding: 5px;
-        }
-
-        /* --- 2. RESPONSIVE LAYOUT (Mobile & Desktop) --- */
+        /* --- RESPONSIVE NAV --- */
         @media (max-width: 900px) {
             .menu-toggle { display: block; }
-            
-            /* Mobile Navigation Dropdown */
             .nav-links {
-                position: absolute; 
-                top: var(--header-height); 
-                left: 0; 
-                width: 100%;
-                background: white; 
-                flex-direction: column; 
-                align-items: center;
-                gap: 0; 
-                max-height: 0; 
-                overflow: hidden;
+                position: absolute; top: var(--header-height); left: 0; width: 100%;
+                background: white; flex-direction: column; align-items: center; gap: 0; 
+                max-height: 0; overflow: hidden;
                 transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
-                box-shadow: 0 10px 10px rgba(0,0,0,0.05);
-                border-bottom: 1px solid var(--border-color);
+                box-shadow: 0 10px 10px rgba(0,0,0,0.05); border-bottom: 1px solid var(--border-color);
             }
-            .nav-links.active { max-height: 350px; } /* يكفي لعدد العناصر */
-            .nav-links a { 
-                width: 100%; 
-                text-align: center; 
-                padding: 15px 0; 
-                border-bottom: 1px solid #f1f5f9;
-            }
-            .nav-links a.active-link::after { display: none; } /* Remove underline on mobile */
+            .nav-links.active { max-height: 350px; }
+            .nav-links a { width: 100%; text-align: center; padding: 15px 0; border-bottom: 1px solid #f1f5f9; }
+            .nav-links a.active-link::after { display: none; }
             .nav-links a.active-link { background: #f8fafc; color: var(--accent-teal); }
         }
 
-        /* --- 3. MAIN CONTAINER GRID --- */
-        .app-container { 
-            width: 100%; 
-            max-width: 1200px; 
-            margin: 0 auto; 
-            flex: 1; 
-            display: flex; 
-            flex-direction: column; 
-        }
+        /* --- LAYOUT --- */
+        .app-container { width: 100%; max-width: 1200px; margin: 0 auto; flex: 1; display: flex; flex-direction: column; }
 
         .hero-banner {
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            padding: 40px 20px; 
-            text-align: center; 
-            color: white; 
-            margin-bottom: 30px;
+            padding: 40px 20px; text-align: center; color: white; margin-bottom: 30px;
         }
         .hero-banner h1 { font-size: 1.8rem; margin-bottom: 8px; font-weight: 800; }
         .hero-banner p { opacity: 0.9; font-size: 1rem; max-width: 600px; margin: 0 auto; }
@@ -167,53 +108,53 @@
         .main-content {
             padding: 0 20px 40px; 
             display: grid; 
-            /* Desktop: Sidebar fixed 280px, Content takes rest */
             grid-template-columns: 280px 1fr; 
             gap: 24px; 
             align-items: start;
         }
 
-        /* Sidebar Styling */
-        .stats-card {
-            background: white; 
-            border-radius: 12px; 
-            padding: 20px;
-            box-shadow: var(--shadow-sm); 
-            border: 1px solid var(--border-color);
+        /* --- SIDEBAR & STATS --- */
+        .sidebar-wrapper {
             position: sticky;
-            top: 90px; /* Stick below header */
+            top: 90px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stats-card {
+            background: white; border-radius: 12px; padding: 20px;
+            box-shadow: var(--shadow-sm); border: 1px solid var(--border-color);
         }
         .stat-item { text-align: center; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #f1f5f9; }
         .stat-item:last-child { border: none; margin: 0; padding: 0; }
         .stat-number { font-size: 2.5rem; font-weight: 800; color: var(--secondary-color); line-height: 1; }
         .stat-label { color: var(--text-secondary); font-size: 0.85rem; font-weight: 600; }
 
-        /* Alerts List Area */
+        /* Meds List Styling */
+        .med-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .med-item:last-child { border-bottom: none; }
+        .med-name { font-weight: 700; color: var(--primary-color); font-size: 0.9rem; }
+        .med-dose { font-size: 0.8rem; color: var(--secondary-color); background: #f0f9ff; padding: 2px 8px; border-radius: 10px; }
+        .med-dose small { color: #64748b; margin-left: 2px; margin-right: 2px; }
+
+        /* --- ALERTS LIST --- */
         .alerts-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
         .alerts-title { font-size: 1.4rem; font-weight: 800; color: var(--primary-color); }
 
-        /* --- 4. IMPROVED CARD DESIGN --- */
         .alert-card {
-            background: white; 
-            border-radius: 12px; 
-            border: 1px solid var(--border-color);
-            margin-bottom: 20px; 
-            transition: transform 0.2s, box-shadow 0.2s;
-            position: relative; 
-            overflow: hidden; 
-            box-shadow: var(--shadow-sm);
+            background: white; border-radius: 12px; border: 1px solid var(--border-color);
+            margin-bottom: 20px; transition: transform 0.2s, box-shadow 0.2s;
+            position: relative; overflow: hidden; box-shadow: var(--shadow-sm);
         }
         .alert-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--secondary-color); }
-        
-        .alert-card.highlighted { 
-            animation: highlightPulse 2s ease-out infinite; 
-            border: 2px solid var(--secondary-color); 
-        }
-        @keyframes highlightPulse {
-            0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4); }
-            70% { box-shadow: 0 0 0 10px rgba(14, 165, 233, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
-        }
+        .alert-card.highlighted { animation: highlightPulse 2s ease-out infinite; border: 2px solid var(--secondary-color); }
 
         .card-top-strip { height: 4px; width: 100%; }
         .danger-strip { background: #ef4444; }
@@ -221,117 +162,57 @@
         .low-strip { background: #22c55e; }
 
         .card-body { padding: 20px; }
-
-        .card-main-info { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: flex-start; 
-            margin-bottom: 16px; 
-            gap: 10px;
-        }
+        .card-main-info { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; gap: 10px; }
         
         .toxin-identity { display: flex; align-items: center; gap: 12px; flex: 1; }
-        .toxin-icon { 
-            width: 48px; height: 48px; 
-            background: #f1f5f9; 
-            border-radius: 10px;
-            display: flex; align-items: center; justify-content: center; 
-            font-size: 1.5rem;
-            flex-shrink: 0;
-        }
+        .toxin-icon { width: 48px; height: 48px; background: #f1f5f9; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
         
-        .toxin-names { overflow: hidden; }
-        .toxin-names h3 { 
-            font-size: 1.1rem; 
-            font-weight: 700; 
-            color: var(--primary-color); 
-            line-height: 1.3; 
-            text-align: left; 
-            direction: ltr; 
-            white-space: nowrap; 
-            text-overflow: ellipsis; 
-            overflow: hidden;
-        }
-        .toxin-names span { 
-            font-size: 0.85rem; 
-            color: var(--text-secondary); 
-            text-align: left; 
-            display: block; 
-            direction: ltr; 
-        }
+        .toxin-names h3 { font-size: 1.1rem; font-weight: 700; color: var(--primary-color); line-height: 1.3; direction: ltr; text-align: left; }
+        .toxin-names span { font-size: 0.85rem; color: var(--text-secondary); display: block; direction: ltr; text-align: left; }
 
-        .risk-badge {
-            padding: 4px 12px; 
-            border-radius: 20px; 
-            font-size: 0.75rem; 
-            font-weight: 700;
-            white-space: nowrap;
-            display: flex; align-items: center; gap: 4px;
-        }
+        .risk-badge { padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
         .risk-high { background: var(--danger-high-bg); color: var(--danger-high-text); }
         .risk-med { background: var(--danger-medium-bg); color: var(--danger-medium-text); }
         .risk-low { background: var(--danger-low-bg); color: var(--danger-low-text); }
 
-        .info-grid {
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
-            gap: 12px; 
-            margin-bottom: 20px;
-        }
-        
-        .info-item {
-            background: #f8fafc; 
-            padding: 12px 16px; 
-            border-radius: 8px; 
-            border: 1px solid #e2e8f0;
-        }
-        .info-label { 
-            display: block; font-size: 0.75rem; color: #64748b; font-weight: 700; 
-            margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;
-        }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 20px; }
+        .info-item { background: #f8fafc; padding: 12px 16px; border-radius: 8px; border: 1px solid #e2e8f0; }
+        .info-label { display: block; font-size: 0.75rem; color: #64748b; font-weight: 700; margin-bottom: 4px; text-transform: uppercase; }
         .info-text { font-size: 0.9rem; color: #334155; line-height: 1.4; direction: ltr; text-align: left; }
 
-        .card-actions {
-            display: flex; gap: 10px; padding-top: 16px; border-top: 1px solid #e2e8f0; flex-wrap: wrap;
-        }
-        
-        .btn {
-            flex: 1; /* Make buttons expand on mobile */
-            padding: 10px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; border: none; white-space: nowrap;
-        }
+        .card-actions { display: flex; gap: 10px; padding-top: 16px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+        .btn { flex: 1; padding: 10px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; border: none; white-space: nowrap; transition: 0.2s; }
         .btn-primary { background: var(--primary-color); color: white; }
         .btn-primary:hover { background: #0f172a; }
         .btn-outline { background: white; border: 1px solid #e2e8f0; color: var(--text-primary); }
         .btn-outline:hover { border-color: var(--secondary-color); color: var(--secondary-color); }
 
-        /* --- 5. RESPONSIVE MEDIA QUERIES --- */
+        @keyframes highlightPulse {
+            0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(14, 165, 233, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+        }
+
+        /* --- RESPONSIVE --- */
         @media (max-width: 900px) {
-            .main-content {
-                grid-template-columns: 1fr; /* Stack layout on mobile */
-            }
-            .sidebar { 
-                position: static; 
-                margin-bottom: 20px; 
-                display: flex; /* Show stats horizontally on mobile? */
-                flex-direction: row;
-                gap: 10px;
-                padding: 15px;
-            }
-            .stats-card { width: 100%; display: flex; justify-content: space-around; }
+            .main-content { grid-template-columns: 1fr; }
+            .sidebar-wrapper { position: static; flex-direction: column-reverse; /* Put meds above stats on mobile? or keep normal */ flex-direction: column; }
+            .stats-card { display: flex; justify-content: space-around; }
             .stat-item { border-bottom: none; border-right: 1px solid #f1f5f9; padding-bottom: 0; padding-right: 10px; width: 50%; }
             .stat-item:last-child { border-right: none; }
-            .stat-number { font-size: 2rem; }
+            
+            /* Specific fix for meds card on mobile */
+            .meds-card-mobile { display: block; } 
         }
 
         @media (max-width: 600px) {
             .card-main-info { flex-direction: column; align-items: flex-start; }
-            .risk-badge { margin-top: 8px; align-self: flex-start; }
-            .info-grid { grid-template-columns: 1fr; } /* Stack details */
+            .risk-badge { margin-top: 8px; }
+            .info-grid { grid-template-columns: 1fr; }
             .btn { width: 100%; }
         }
 
-        /* --- Modal & Toast (Standard) --- */
+        /* --- MODAL --- */
         .modal-overlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(2px); z-index: 2000;
@@ -344,7 +225,6 @@
             display: flex; flex-direction: column;
         }
         .doc-header { padding: 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: start; }
-        .doc-title h2 { font-size: 1.4rem; direction: ltr; text-align: left; }
         .doc-body { padding: 20px; }
         .doc-section { margin-bottom: 20px; }
         .alert-box { padding: 12px; border-radius: 6px; margin-top: 6px; direction: ltr; text-align: left; font-size: 0.9rem; }
@@ -360,12 +240,9 @@
         }
         .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-        /* LTR Overrides */
-        html[dir="ltr"] .nav-links a { font-family: 'Poppins', sans-serif; }
         html[dir="ltr"] body { font-family: 'Poppins', sans-serif; }
         html[dir="ltr"] .alert-box, html[dir="ltr"] .doc-content { text-align: left; }
-        html[dir="ltr"] .sidebar .stat-item { border-right: none; border-left: 1px solid #f1f5f9; } /* For Mobile Stats */
-
+        html[dir="ltr"] .stat-item { border-right: none; border-left: 1px solid #f1f5f9; }
     </style>
 </head>
 <body>
@@ -402,14 +279,25 @@
 
         <div class="main-content">
             <aside class="sidebar">
-                <div class="stats-card">
-                    <div class="stat-item">
-                        <div class="stat-number" id="totalAlerts">0</div>
-                        <div class="stat-label" data-i18n="stat_protocols">بروتوكول مسجل</div>
+                <div class="sidebar-wrapper">
+                    <div class="stats-card">
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalAlerts">0</div>
+                            <div class="stat-label" data-i18n="stat_protocols">بروتوكول مسجل</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" style="color: #ef4444;">4</div>
+                            <div class="stat-label" data-i18n="stat_high_risk">مواد عالية الخطورة</div>
+                        </div>
                     </div>
-                    <div class="stat-item">
-                        <div class="stat-number" style="color: #ef4444;">4</div>
-                        <div class="stat-label" data-i18n="stat_high_risk">مواد عالية الخطورة</div>
+
+                    <div class="stats-card meds-card-mobile">
+                        <div style="font-weight: 700; color: var(--primary-color); margin-bottom: 12px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; display:flex; align-items:center; gap:8px;">
+                            <i class="fas fa-pills" style="color: var(--secondary-color);"></i>
+                            <span data-i18n="lbl_meds_title">الأدوية الحالية</span>
+                        </div>
+                        <div id="userMedsContainer">
+                            </div>
                     </div>
                 </div>
             </aside>
@@ -433,33 +321,85 @@
     </div>
 
     <script>
-        // --- 1. CONFIG & TRANSLATIONS ---
+        // --- 1. CONFIG & DATA ---
+        
+        // البيانات الجديدة للأدوية الحالية
+        const userMedsData = [
+            { id: 1, nameEn: "Warfarin", nameAr: "وارفارين", dose: "5 mg" },
+            { id: 2, nameEn: "Amlodipine", nameAr: "أملوديبين", dose: "10 mg" },
+            { id: 3, nameEn: "Lithium", nameAr: "ليثيوم", dose: "300 mg" }
+        ];
+
+        const alertsData = [
+            { 
+                id: 1, category: "Interaction", name: "Warfarin + NSAIDs", generic: "Drug-Drug Interaction", icon: "⚠️", 
+                mechanism: "Additive antiplatelet/anticoagulant effects + GI mucosal injury.", 
+                symptoms: "Significantly increased bleeding risk (GI bleeding, hematoma).", 
+                first_aid: "Avoid concomitant use. If necessary, monitor INR closely and counsel patient on bleeding signs.", 
+                antidote: "Vit K / PCC (if bleeding)", level: "High Risk", toxic_dose: "Therapeutic Doses" 
+            },
+            { 
+                id: 2, category: "Interaction", name: "Warfarin + TMP-SMX", generic: "Antibiotic Interaction", icon: "⚠️", 
+                mechanism: "Inhibition of warfarin metabolism (CYP2C9).", 
+                symptoms: "Rapid increase in INR leading to hemorrhage.", 
+                first_aid: "Increase INR monitoring frequency. Consider warfarin dose reduction or alternative antibiotic.", 
+                antidote: "Vit K / PCC", level: "High Risk", toxic_dose: "Therapeutic Doses" 
+            },
+            { 
+                id: 3, category: "Interaction", name: "ACE Inhibitors + K-Sparing", generic: "Lisinopril + Spironolactone etc.", icon: "⚠️", 
+                mechanism: "Additive potassium retention.", 
+                symptoms: "Hyperkalemia leading to fatal arrhythmias.", 
+                first_aid: "Monitor serum potassium and renal function. Avoid adding potassium supplements.", 
+                antidote: "Calcium Gluconate / Insulin+Glucose", level: "High Risk", toxic_dose: "Variable" 
+            },
+            { 
+                id: 4, category: "Interaction", name: "MAOI + SSRI", generic: "Antidepressant Interaction", icon: "🧠", 
+                mechanism: "Synergistic increase in serotonin levels.", 
+                symptoms: "Serotonin Syndrome: Agitation, hyperthermia, muscle rigidity, autonomic instability.", 
+                first_aid: "Strictly avoid combination. Ensure washout periods (2 weeks). Urgent care if syndrome suspected.", 
+                antidote: "Cyproheptadine / Benzodiazepines", level: "High Risk", toxic_dose: "Any combination" 
+            },
+            { 
+                id: 5, category: "Interaction", name: "Statins + Clarithromycin", generic: "CYP3A4 Inhibition", icon: "⚠️", 
+                mechanism: "Inhibition of statin metabolism (Simvastatin/Atorvastatin).", 
+                symptoms: "Myopathy, severe muscle pain, Rhabdomyolysis.", 
+                first_aid: "Avoid combination or use non-CYP3A4 statin (e.g., Rosuvastatin). Monitor CK levels.", 
+                antidote: "Discontinue agents / Fluids", level: "Medium-High", toxic_dose: "Therapeutic Doses" 
+            }
+        ];
+
         const translations = {
             ar: {
                 nav_home: "الرئيسية", nav_search: "البحث", nav_ai: "مساعد الطوارئ AI", nav_cam: "البحث بالكاميرا", nav_alert: "تنبيه التفاعلات",
-                hero_title: "بروتوكولات السموم والطوارئ", hero_desc: "قاعدة بيانات طبية شاملة للإجراءات الفورية والتفاعلات الدوائية",
+                hero_title: "نظام تنبيهات التفاعلات الدوائية", hero_desc: "مراقبة فورية بين التفاعلات الخطرة بين الادوية و الاعشاب",
                 stat_protocols: "بروتوكول مسجل", stat_high_risk: "مواد عالية الخطورة", list_title: "القائمة الكاملة",
                 lbl_symptoms: "الأعراض (SYMPTOMS)", lbl_first_aid: "الإسعافات الأولية (FIRST AID)",
                 lbl_protocol_btn: "البروتوكول الكامل", lbl_share_btn: "مشاركة الرابط",
                 lbl_mechanism: "آلية السمية (Mechanism)", lbl_clinical: "الأعراض السريرية (Clinical)",
                 lbl_management: "استراتيجية العلاج (Management)", lbl_antidote: "الترياق (Antidote):", lbl_toxic_dose: "الجرعة السامة (Toxic Dose):",
                 lbl_decon: "الإسعافات وإزالة التلوث", btn_print: "طباعة / PDF", btn_close: "إغلاق",
-                toast_success: "تم نسخ الرابط بنجاح!", toast_error: "حدث خطأ"
+                toast_success: "تم نسخ الرابط بنجاح!", toast_error: "حدث خطأ",
+                // New translations
+                lbl_meds_title: "الأدوية الحالية", lbl_daily: "يومياً"
             },
             en: {
                 nav_home: "Home", nav_search: "Search", nav_ai: "AI Assistant", nav_cam: "Camera Search", nav_alert: "Drug Alerts",
-                hero_title: "Toxicology & Emergency Protocols", hero_desc: "Comprehensive database for immediate actions and drug interactions",
+                hero_title: "Drug Interactions Checker", hero_desc: "Real-time monitoring of dangerous interactions between medications and herbal supplements",
                 stat_protocols: "Registered Protocols", stat_high_risk: "High Risk Substances", list_title: "Full Database",
                 lbl_symptoms: "SYMPTOMS", lbl_first_aid: "FIRST AID (IMMEDIATE)",
                 lbl_protocol_btn: "Full Protocol", lbl_share_btn: "Share Link",
                 lbl_mechanism: "Mechanism of Toxicity", lbl_clinical: "Clinical Presentation",
                 lbl_management: "Management Strategy", lbl_antidote: "Antidote:", lbl_toxic_dose: "Toxic Dose:",
                 lbl_decon: "First Aid & Decontamination", btn_print: "Print / PDF", btn_close: "Close",
-                toast_success: "Link copied successfully!", toast_error: "Error copying link"
+                toast_success: "Link copied successfully!", toast_error: "Error copying link",
+                // New translations
+                lbl_meds_title: "Current Medications", lbl_daily: "Daily"
             }
         };
 
         let currentLang = localStorage.getItem('liph_lang') || 'ar';
+
+        // --- 2. LOGIC ---
 
         function updateLanguageUI() {
             document.documentElement.lang = currentLang;
@@ -477,7 +417,9 @@
                 const key = el.getAttribute('data-i18n');
                 if (translations[currentLang][key]) el.textContent = translations[currentLang][key];
             });
+
             renderAlerts();
+            renderUserMeds(); // Call the new render function
         }
 
         function toggleLanguage() {
@@ -486,76 +428,24 @@
             updateLanguageUI();
         }
 
-// --- استبدل مصفوفة alertsData القديمة بهذا الكود ---
-const alertsData = [
-    { 
-        id: 1, 
-        category: "Interaction", 
-        name: "Warfarin + NSAIDs", 
-        generic: "Drug-Drug Interaction", 
-        icon: "⚠️", 
-        mechanism: "Additive antiplatelet/anticoagulant effects + GI mucosal injury.", 
-        symptoms: "Significantly increased bleeding risk (GI bleeding, hematoma).", 
-        first_aid: "Avoid concomitant use. If necessary, monitor INR closely and counsel patient on bleeding signs.", 
-        antidote: "Vit K / PCC (if bleeding)", 
-        level: "High Risk", 
-        toxic_dose: "Therapeutic Doses" 
-    },
-    { 
-        id: 2, 
-        category: "Interaction", 
-        name: "Warfarin + TMP-SMX", 
-        generic: "Antibiotic Interaction", 
-        icon: "⚠️", 
-        mechanism: "Inhibition of warfarin metabolism (CYP2C9).", 
-        symptoms: "Rapid increase in INR leading to hemorrhage.", 
-        first_aid: "Increase INR monitoring frequency. Consider warfarin dose reduction or alternative antibiotic.", 
-        antidote: "Vit K / PCC", 
-        level: "High Risk", 
-        toxic_dose: "Therapeutic Doses" 
-    },
-    { 
-        id: 3, 
-        category: "Interaction", 
-        name: "ACE Inhibitors + K-Sparing", 
-        generic: "Lisinopril + Spironolactone etc.", 
-        icon: "⚠️", 
-        mechanism: "Additive potassium retention.", 
-        symptoms: "Hyperkalemia leading to fatal arrhythmias.", 
-        first_aid: "Monitor serum potassium and renal function. Avoid adding potassium supplements.", 
-        antidote: "Calcium Gluconate / Insulin+Glucose", 
-        level: "High Risk", 
-        toxic_dose: "Variable" 
-    },
-    { 
-        id: 4, 
-        category: "Interaction", 
-        name: "MAOI + SSRI", 
-        generic: "Antidepressant Interaction", 
-        icon: "🧠", 
-        mechanism: "Synergistic increase in serotonin levels.", 
-        symptoms: "Serotonin Syndrome: Agitation, hyperthermia, muscle rigidity, autonomic instability.", 
-        first_aid: "Strictly avoid combination. Ensure washout periods (2 weeks). Urgent care if syndrome suspected.", 
-        antidote: "Cyproheptadine / Benzodiazepines", 
-        level: "High Risk", 
-        toxic_dose: "Any combination" 
-    },
-    { 
-        id: 5, 
-        category: "Interaction", 
-        name: "Statins + Clarithromycin", 
-        generic: "CYP3A4 Inhibition", 
-        icon: "⚠️", 
-        mechanism: "Inhibition of statin metabolism (Simvastatin/Atorvastatin).", 
-        symptoms: "Myopathy, severe muscle pain, Rhabdomyolysis.", 
-        first_aid: "Avoid combination or use non-CYP3A4 statin (e.g., Rosuvastatin). Monitor CK levels.", 
-        antidote: "Discontinue agents / Fluids", 
-        level: "Medium-High", 
-        toxic_dose: "Therapeutic Doses" 
-    }
-];
+        // --- RENDER SIDEBAR MEDS ---
+        function renderUserMeds() {
+            const container = document.getElementById('userMedsContainer');
+            const t = translations[currentLang];
+            const isAr = currentLang === 'ar';
 
-        // --- 3. RENDERING ---
+            container.innerHTML = userMedsData.map(med => {
+                const name = isAr ? med.nameAr : med.nameEn;
+                return `
+                <div class="med-item">
+                    <div class="med-name">${name}</div>
+                    <div class="med-dose">${med.dose} <small>${t.lbl_daily}</small></div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // --- RENDER ALERTS ---
         function getSeverityInfo(level) {
             if (level.includes("High")) return { class: "danger-strip", badge: "risk-high" };
             if (level.includes("Low")) return { class: "low-strip", badge: "risk-low" };
@@ -609,7 +499,7 @@ const alertsData = [
             }).join('');
         }
 
-        // --- 4. MODAL & SHARE ---
+        // --- MODAL & SHARE ---
         function openProtocol(id) {
             const item = alertsData.find(d => d.id === id);
             const modal = document.getElementById('protocolModal');
@@ -671,7 +561,7 @@ const alertsData = [
             setTimeout(() => toast.classList.remove('show'), 3000);
         }
 
-        // --- 5. INIT ---
+        // --- INIT ---
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('langToggle').addEventListener('click', toggleLanguage);
             document.getElementById('mobile-menu').addEventListener('click', () => {
