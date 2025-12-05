@@ -408,7 +408,7 @@
                         <div class="stat-label" data-i18n="stat_protocols">بروتوكول مسجل</div>
                     </div>
                     <div class="stat-item">
-                        <div class="stat-number" style="color: #ef4444;">8</div>
+                        <div class="stat-number" style="color: #ef4444;">4</div>
                         <div class="stat-label" data-i18n="stat_high_risk">مواد عالية الخطورة</div>
                     </div>
                 </div>
@@ -486,22 +486,74 @@
             updateLanguageUI();
         }
 
-        // --- 2. DATA (UNCHANGED) ---
-        const alertsData = [
-            { id: 1, category: "Medication", name: "Paracetamol", generic: "Acetaminophen", icon: "💊", mechanism: "NAPQI formation with glutathione depletion (hepatotoxic).", symptoms: "Nausea, vomiting, right upper quadrant pain, jaundice.", first_aid: "Activated charcoal within 2hr, monitor levels and LFTs.", antidote: "N-acetylcysteine (NAC)", level: "High", toxic_dose: "≥150 mg/kg or (child), >12 g (adult)" },
-            { id: 2, category: "Medication", name: "Aspirin", generic: "Acetylsalicylic acid", icon: "💊", mechanism: "Uncouples oxidative phosphorylation.", symptoms: "Tinnitus, hyperventilation, acid base imbalance, diaphoresis, confusion.", first_aid: "Activated charcoal within 2hr, correct fluids and acid-base; monitor levels.", antidote: "Sodium bicarbonate", level: "Intermediate-High", toxic_dose: ">150 mg/kg (adult)" },
-            { id: 3, category: "Medication", name: "Ibuprofen", generic: "Ibuprofen", icon: "💊", mechanism: "Excessive COX inhibition.", symptoms: "GI bleeding, renal impairment, hypotension, rash.", first_aid: "Activated charcoal within 2hr, monitor renal function, don't induce vomiting.", antidote: "Supportive Care", level: "Low-Intermediate", toxic_dose: ">400 mg/kg" },
-            { id: 4, category: "Medication", name: "Amitriptyline", generic: "Amitriptyline", icon: "💊", mechanism: "Anticholinergic and cardiac Na channel blockade.", symptoms: "Dry mouth, blurred vision, hypotension, seizures, arrhythmias.", first_aid: "Airway support, activated charcoal within 2hr, ECG monitoring, sodium bicarbonate.", antidote: "Sodium bicarbonate", level: "High", toxic_dose: ">10–20 mg/kg" },
-            { id: 5, category: "Medication", name: "Metformin", generic: "Metformin", icon: "💊", mechanism: "Impaired mitochondrial oxidative phosphorylation.", symptoms: "Nausea, vomiting, abdominal pain, lactic acidosis.", first_aid: "IV fluids, monitor lactate, dialysis, sodium bicarbonate, activated charcoal within 2hr.", antidote: "Supportive / Hemodialysis", level: "Intermediate", toxic_dose: "Variable (Depends on renal function)" },
-            { id: 6, category: "Medication", name: "Diazepam", generic: "Diazepam", icon: "💊", mechanism: "GABA-A potentiation.", symptoms: "Drowsiness, ataxia, confusion, respiratory depression.", first_aid: "Airway and breathing support, IV fluid, do not induce vomiting.", antidote: "Flumazenil", level: "Low-Intermediate", toxic_dose: "Variable" },
-            { id: 7, category: "Medication", name: "Morphine", generic: "Morphine", icon: "💊", mechanism: "Mu-opioid receptor antagonism.", symptoms: "Respiratory depression, pinpoint pupils, sedation, constipation.", first_aid: "Airway support, CPR, do not induce vomiting.", antidote: "Naloxone", level: "High", toxic_dose: "Dose-dependent" },
-            { id: 8, category: "Plant", name: "Foxglove", generic: "Digitalis purpurea", icon: "🌿", mechanism: "Na+/K+ ATPase inhibition.", symptoms: "GI upset, visual changes (yellow spots), bradycardia, arrhythmias.", first_aid: "Activated charcoal within 2hr; ECG monitoring.", antidote: "Digoxin-specific Fab", level: "High", toxic_dose: "Variable" },
-            { id: 9, category: "Pesticide", name: "Malathion", generic: "Organophosphates", icon: "☠️", mechanism: "Irreversible inhibition of acetylcholinesterase.", symptoms: "Salivation, miosis, bronchospasm, changes in heart rate, seizures.", first_aid: "Decontaminate (remove clothing, wash skin), airway support.", antidote: "Atropine and pralidoxime (2-PAM)", level: "High", toxic_dose: "Depending on compound and route" },
-            { id: 10, category: "Animal", name: "Scorpion sting", generic: "Scorpion venom", icon: "🦂", mechanism: "Autonomic storm, neuromuscular excitation.", symptoms: "Pain, paresthesia, sweating, hypertension or hypotension.", first_aid: "Clean wound, analgesia, monitor vitals, support airway.", antidote: "Antivenom", level: "Intermediate-High", toxic_dose: "N/A" },
-            { id: 11, category: "Solvent", name: "Methanol", generic: "Methanol", icon: "🧪", mechanism: "Metabolized to formaldehyde and formic acid.", symptoms: "Headache, nausea, vomiting, metabolic acidosis, visual loss.", first_aid: "Do not wait — hemodialysis, supportive care.", antidote: "Fomepizole / Ethanol", level: "High", toxic_dose: "10 mL (blindness); 30 mL (fatal)" },
-            { id: 12, category: "Detergent", name: "Household bleach", generic: "Sodium hypochlorite", icon: "🧼", mechanism: "Corrosive oxidation.", symptoms: "Oral pain, vomiting, burns, cough, dyspnea.", first_aid: "Don't induce vomiting; rinse mouth, remove contaminated clothing, flush eyes for 15 min.", antidote: "Supportive Care", level: "Intermediate", toxic_dose: "Concentration-dependent" },
-            { id: 13, category: "Detergent", name: "Dishwashing liquid", generic: "Surfactants", icon: "🧼", mechanism: "Local irritant.", symptoms: "Nausea, vomiting, diarrhea, respiratory distress.", first_aid: "Irrigate continuously with water, don't induce vomiting, remove contaminated clothing.", antidote: "Supportive Care", level: "Low-Intermediate", toxic_dose: "N/A" }
-        ];
+// --- استبدل مصفوفة alertsData القديمة بهذا الكود ---
+const alertsData = [
+    { 
+        id: 1, 
+        category: "Interaction", 
+        name: "Warfarin + NSAIDs", 
+        generic: "Drug-Drug Interaction", 
+        icon: "⚠️", 
+        mechanism: "Additive antiplatelet/anticoagulant effects + GI mucosal injury.", 
+        symptoms: "Significantly increased bleeding risk (GI bleeding, hematoma).", 
+        first_aid: "Avoid concomitant use. If necessary, monitor INR closely and counsel patient on bleeding signs.", 
+        antidote: "Vit K / PCC (if bleeding)", 
+        level: "High Risk", 
+        toxic_dose: "Therapeutic Doses" 
+    },
+    { 
+        id: 2, 
+        category: "Interaction", 
+        name: "Warfarin + TMP-SMX", 
+        generic: "Antibiotic Interaction", 
+        icon: "⚠️", 
+        mechanism: "Inhibition of warfarin metabolism (CYP2C9).", 
+        symptoms: "Rapid increase in INR leading to hemorrhage.", 
+        first_aid: "Increase INR monitoring frequency. Consider warfarin dose reduction or alternative antibiotic.", 
+        antidote: "Vit K / PCC", 
+        level: "High Risk", 
+        toxic_dose: "Therapeutic Doses" 
+    },
+    { 
+        id: 3, 
+        category: "Interaction", 
+        name: "ACE Inhibitors + K-Sparing", 
+        generic: "Lisinopril + Spironolactone etc.", 
+        icon: "⚠️", 
+        mechanism: "Additive potassium retention.", 
+        symptoms: "Hyperkalemia leading to fatal arrhythmias.", 
+        first_aid: "Monitor serum potassium and renal function. Avoid adding potassium supplements.", 
+        antidote: "Calcium Gluconate / Insulin+Glucose", 
+        level: "High Risk", 
+        toxic_dose: "Variable" 
+    },
+    { 
+        id: 4, 
+        category: "Interaction", 
+        name: "MAOI + SSRI", 
+        generic: "Antidepressant Interaction", 
+        icon: "🧠", 
+        mechanism: "Synergistic increase in serotonin levels.", 
+        symptoms: "Serotonin Syndrome: Agitation, hyperthermia, muscle rigidity, autonomic instability.", 
+        first_aid: "Strictly avoid combination. Ensure washout periods (2 weeks). Urgent care if syndrome suspected.", 
+        antidote: "Cyproheptadine / Benzodiazepines", 
+        level: "High Risk", 
+        toxic_dose: "Any combination" 
+    },
+    { 
+        id: 5, 
+        category: "Interaction", 
+        name: "Statins + Clarithromycin", 
+        generic: "CYP3A4 Inhibition", 
+        icon: "⚠️", 
+        mechanism: "Inhibition of statin metabolism (Simvastatin/Atorvastatin).", 
+        symptoms: "Myopathy, severe muscle pain, Rhabdomyolysis.", 
+        first_aid: "Avoid combination or use non-CYP3A4 statin (e.g., Rosuvastatin). Monitor CK levels.", 
+        antidote: "Discontinue agents / Fluids", 
+        level: "Medium-High", 
+        toxic_dose: "Therapeutic Doses" 
+    }
+];
 
         // --- 3. RENDERING ---
         function getSeverityInfo(level) {

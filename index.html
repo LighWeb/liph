@@ -211,23 +211,169 @@
 
         let currentLang = localStorage.getItem('liph_lang') || 'ar';
 
-        // --- DATA (Preserved from previous context/files) ---
-        const poisonsDatabase = [
-            { id: 21, name: "Acetaminophen (Paracetamol)", icon: "💊", category: "Drug", danger: "High", description: "Analgesic/antipyretic. Overdose causes centrilobular hepatic necrosis. Toxic dose >150 mg/kg. Antidote: N-acetylcysteine (NAC)." },
-            { id: 22, name: "Ibuprofen (NSAID)", icon: "💊", category: "Drug", danger: "Medium", description: "Overdose causes GI, renal, CNS effects. Fatal with massive ingestion. Management: Supportive care, activated charcoal." },
-            { id: 23, name: "Amitriptyline (TCA)", icon: "💊", category: "Drug", danger: "High", description: "Cardiotoxic and neurotoxic. Causes anticholinergic signs, seizures, arrhythmias. Mgmt: Sodium bicarbonate for QRS widening." },
-            { id: 24, name: "Metformin", icon: "💊", category: "Drug", danger: "High", description: "Risk of lactic acidosis (severe: AMS, hypotension). Toxicity related to renal failure. Mgmt: Dialysis for severe acidosis." },
-            { id: 25, name: "Warfarin", icon: "💊", category: "Drug", danger: "High", description: "Anticoagulant. Overdose causes bleeding (hematuria, melena). Antidote: Vitamin K, PCC, FFP." },
-            { id: 26, name: "Sodium hypochlorite (Bleach)", icon: "🚽", category: "Chemical", danger: "Medium", description: "Corrosive. Mixing with acid produces chlorine gas. DO NOT induce emesis. Irrigate eyes/skin." },
-            { id: 27, name: "Ammonia (Cleaners)", icon: "🧼", category: "Chemical", danger: "Medium", description: "Caustic to mucous membranes. Causes respiratory irritation. Mixing with bleach produces chloramine gas." },
-            { id: 28, name: "Sodium hydroxide (Lye)", icon: "🧪", category: "Industrial", danger: "High", description: "Strong alkali, causes liquefactive necrosis. Severe burns to GI tract. Do NOT induce emesis." },
-            { id: 29, name: "Nerium oleander", icon: "🌺", category: "Plant", danger: "High", description: "Contains cardiac glycosides. Nausea, bradycardia, arrhythmias. Mgmt: Digoxin-specific antibodies." },
-            { id: 30, name: "Ricinus communis (Castor bean)", icon: "🌰", category: "Plant", danger: "High", description: "Contains ricin, potent toxin. Multi-organ failure. No specific antidote." },
-            { id: 32, name: "Scorpion Venom", icon: "🦂", category: "Animal", danger: "Medium", description: "Neurotoxicity. Pain, agitation, respiratory failure in kids. Mgmt: Antivenom if available." },
-            { id: 33, name: "Snake Envenomation", icon: "🐍", category: "Animal", danger: "High", description: "Hemotoxic/Neurotoxic. Swelling, bleeding, paralysis. Mgmt: Species-specific antivenom." },
-            { id: 41, name: "Warfarin + NSAIDs", icon: "⚠️", category: "Interaction", danger: "High", description: "Increased bleeding risk due to additive antiplatelet effects and GI injury. Avoid concomitant use." },
-            { id: 42, name: "Warfarin + TMP-SMX", icon: "⚠️", category: "Interaction", danger: "High", description: "Antibiotics inhibit warfarin metabolism (CYP2C9) leading to increased INR and bleeding." }
-        ];
+// --- استبدل مصفوفة poisonsDatabase القديمة بهذا الكود ---
+const poisonsDatabase = [
+    { 
+        id: 1, 
+        name: "Paracetamol (Panadol / Fevadol)", 
+        icon: "💊", 
+        category: "Drug", 
+        danger: "High", 
+        description: "Analgesic/antipyretic. Overdose causes centrilobular hepatic necrosis. Symptoms: Nausea, vomiting, jaundice. Toxic Dose: >150 mg/kg. Antidote: N-acetylcysteine (NAC)." 
+    },
+    { 
+        id: 2, 
+        name: "Ibuprofen (NSAID)", 
+        icon: "💊", 
+        category: "Drug", 
+        danger: "Medium", 
+        description: "NSAID. Overdose causes GI, renal, CNS effects. Symptoms: Nausea, GI bleeding, renal impairment. Fatal with massive ingestion. Mgmt: Supportive care." 
+    },
+    { 
+        id: 3, 
+        name: "Amitriptyline (TCA)", 
+        icon: "💊", 
+        category: "Drug", 
+        danger: "High", 
+        description: "Tricyclic antidepressant. Cardiotoxic & neurotoxic. Symptoms: Anticholinergic signs, seizures, arrhythmias. Mgmt: Sodium bicarbonate." 
+    },
+    { 
+        id: 4, 
+        name: "Metformin", 
+        icon: "💊", 
+        category: "Drug", 
+        danger: "High", 
+        description: "Biguanide. Risk of lactic acidosis. Symptoms: Lethargy, dyspnea, hypotension. Toxicity related to renal failure. Mgmt: Dialysis for severe acidosis." 
+    },
+    { 
+        id: 5, 
+        name: "Warfarin", 
+        icon: "💊", 
+        category: "Drug", 
+        danger: "High", 
+        description: "Anticoagulant. Overdose causes bleeding (hematuria, melena). Acute ingestions <0.5 mg/kg unlikely toxic. Antidote: Vitamin K, PCC." 
+    },
+    { 
+        id: 6, 
+        name: "Sodium hypochlorite (Bleach)", 
+        icon: "🚽", 
+        category: "Chemical", 
+        danger: "Medium", 
+        description: "Corrosive. Mixing with acid produces chlorine gas. Symptoms: Vomiting, drooling, respiratory distress. DO NOT induce emesis." 
+    },
+    { 
+        id: 7, 
+        name: "Ammonia (Cleaners)", 
+        icon: "🧼", 
+        category: "Chemical", 
+        danger: "Medium", 
+        description: "Caustic to mucous membranes. Mixing with bleach produces chloramine gas. Symptoms: Respiratory irritation, bronchospasm. Mgmt: Airway support." 
+    },
+    { 
+        id: 8, 
+        name: "Sodium hydroxide (Lye)", 
+        icon: "🧪", 
+        category: "Chemical", 
+        danger: "High", 
+        description: "Strong alkali, causes liquefactive necrosis. Severe burns to GI tract. Do NOT induce emesis. Surgical consultation needed." 
+    },
+    { 
+        id: 9, 
+        name: "Nerium oleander", 
+        icon: "🌺", 
+        category: "Plant", 
+        danger: "High", 
+        description: "Contains cardiac glycosides. Symptoms: Nausea, bradycardia, arrhythmias. All parts are toxic. Antidote: Digoxin-specific antibodies." 
+    },
+    { 
+        id: 10, 
+        name: "Ricinus communis (Castor bean)", 
+        icon: "🌰", 
+        category: "Plant", 
+        danger: "High", 
+        description: "Contains ricin (ribosome-inactivating toxin). Symptoms: Severe abdominal pain, multi-organ failure. No specific antidote." 
+    },
+    { 
+        id: 11, 
+        name: "Datura stramonium", 
+        icon: "🌿", 
+        category: "Plant", 
+        danger: "High", 
+        description: "Contains anticholinergic alkaloids. Symptoms: Dry mouth, hallucinations, tachycardia, seizures. Antidote: Physostigmine (in severe cases)." 
+    },
+    { 
+        id: 12, 
+        name: "Scorpion Venom", 
+        icon: "🦂", 
+        category: "Animal", 
+        danger: "Medium", 
+        description: "Neurotoxicity. Pain, agitation, respiratory failure (kids). Mgmt: Antivenom, pain control." 
+    },
+    { 
+        id: 13, 
+        name: "Snake Envenomation", 
+        icon: "🐍", 
+        category: "Animal", 
+        danger: "High", 
+        description: "Hemotoxic/Neurotoxic/Cytotoxic. Swelling, bleeding, paralysis. Mgmt: Species-specific antivenom." 
+    },
+    { 
+        id: 14, 
+        name: "Pufferfish (Tetrodotoxin)", 
+        icon: "🐡", 
+        category: "Animal", 
+        danger: "High", 
+        description: "Blocks sodium channels. Paralysis, respiratory failure. Very potent. Mgmt: Respiratory support (Ventilator)." 
+    },
+    { 
+        id: 15, 
+        name: "Amanita phalloides (Mushroom)", 
+        icon: "🍄", 
+        category: "Plant", 
+        danger: "High", 
+        description: "Contains amatoxins. Delayed severe hepatotoxicity and renal failure. Lethal dose small. Mgmt: Silibinin, Penicillin, Transplant." 
+    },
+    { 
+        id: 16, 
+        name: "Gyromitra esculenta", 
+        icon: "🍄", 
+        category: "Plant", 
+        danger: "High", 
+        description: "Contains gyromitrin (hepatotoxic/neurotoxic). Symptoms: Seizures, liver injury. Mgmt: Pyridoxine (Vit B6) for seizures." 
+    },
+    { 
+        id: 17, 
+        name: "Aflatoxin (Aspergillus)", 
+        icon: "🥜", 
+        category: "Chemical", 
+        danger: "Medium", 
+        description: "Mycotoxin in grains/nuts. Acute: Liver injury. Chronic: Liver cancer. Mgmt: Supportive care." 
+    },
+    { 
+        id: 18, 
+        name: "Cyanide", 
+        icon: "☠️", 
+        category: "Industrial", 
+        danger: "High", 
+        description: "Cellular hypoxia. Symptoms: Confusion, rapid breathing, cardiac arrest. Antidote: Hydroxocobalamin, Nitrites." 
+    },
+    { 
+        id: 19, 
+        name: "Methanol", 
+        icon: "🧪", 
+        category: "Industrial", 
+        danger: "High", 
+        description: "Toxic alcohol. Metabolized to formic acid. Causes blindness, metabolic acidosis. Antidote: Fomepizole or Ethanol." 
+    },
+    { 
+        id: 20, 
+        name: "Organophosphates", 
+        icon: "🦗", 
+        category: "Chemical", 
+        danger: "High", 
+        description: "Cholinesterase inhibitors. Symptoms: DUMBBELSS (Pinpoint pupils, salivation, seizures). Antidote: Atropine + Pralidoxime." 
+    }
+];
 
         function updateLanguageUI() {
             document.documentElement.lang = currentLang;
